@@ -69,6 +69,7 @@ function membersOf(room) { return room.members ?? []; }
 function answersOf(room) { return room.answers ?? []; }
 function state(room, viewer) {
   const mine = membersOf(room).find((member) => member.userId === viewer);
+  const host = membersOf(room)[0] ?? null;
   const myAnswers = answersOf(room).filter((answer) => answer.userId === viewer);
   const allEntered = membersOf(room).length > 0 && membersOf(room).every((member) => member.entered);
   const allAnswered = membersOf(room).length > 0 && membersOf(room).every((member) => answersOf(room).filter((answer) => answer.userId === member.userId).length === quizzes.length);
@@ -78,7 +79,7 @@ function state(room, viewer) {
   const average = rates.reduce((sum, rate) => sum + rate, 0) / domains.length;
   const balance = Math.max(0, 1 - Math.max(...rates) + Math.min(...rates));
   const distance = Math.round(300 + average * 900 + balance * 550 + Math.min(membersOf(room).length, 6) * 70);
-  return { roomId: room.roomId, code: room.code, phase: room.phase, participantCount: membersOf(room).length, allEntered, allAnswered, participants: membersOf(room).map((member) => ({ id: member.userId, name: member.name, entered: member.entered, answered: answersOf(room).filter((answer) => answer.userId === member.userId).length, score: answersOf(room).filter((answer) => answer.userId === member.userId && answer.correct).length })), me: mine ? { id: mine.userId, name: mine.name, entered: mine.entered, answers: myAnswers, score: myAnswers.filter((answer) => answer.correct).length } : null, quizzes: ["quiz", "launch", "results"].includes(room.phase) ? quizzes.map(publicQuiz) : [], team: { scores, average, balance, distance } };
+  return { roomId: room.roomId, code: room.code, phase: room.phase, participantCount: membersOf(room).length, allEntered, allAnswered, isHost: host?.userId === viewer, canStart: host?.userId === viewer && allEntered && room.phase === "lobby", participants: membersOf(room).map((member) => ({ id: member.userId, name: member.name, entered: member.entered, answered: answersOf(room).filter((answer) => answer.userId === member.userId).length, score: answersOf(room).filter((answer) => answer.userId === member.userId && answer.correct).length })), me: mine ? { id: mine.userId, name: mine.name, entered: mine.entered, answers: myAnswers, score: myAnswers.filter((answer) => answer.correct).length } : null, quizzes: ["quiz", "launch", "results"].includes(room.phase) ? quizzes.map(publicQuiz) : [], team: { scores, average, balance, distance } };
 }
 
 async function findByCode(value) {
@@ -122,6 +123,7 @@ async function api(request, url) {
     return json({ state: state(room, member.userId) });
   }
   if (request.method === "POST" && url.pathname === "/start") {
+    if (membersOf(room)[0]?.userId !== data.userId) return json({ error: "HOST_ONLY" }, 403);
     if (!membersOf(room).length || !membersOf(room).every((member) => member.entered)) return json({ error: "ENTRY_REQUIRED" }, 400);
     room.phase = "quiz"; await saveRoom(room); if (!useSupabase) memoryRooms.set(room.roomId, room); return json({ state: state(room, data.userId) });
   }

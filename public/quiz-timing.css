@@ -20,10 +20,6 @@
   box-shadow: inset 4px 0 0 var(--orange);
 }
 
-.answer-submit {
-  margin-top: 18px;
-}
-
 .feedback-mark {
   display: inline-block;
   padding: 10px 16px;
@@ -64,7 +60,6 @@
 
 @media (max-width: 600px) {
   .timer { font-size: 20px; }
-  .answer-submit { width: 100%; }
   @keyframes flight {
     to { left: var(--flight); bottom: 175px; }
   }
