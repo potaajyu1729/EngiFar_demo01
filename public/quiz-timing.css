@@ -1,0 +1,71 @@
+/* クイズの残り時間と、回答後のフィードバックを見やすくします。 */
+.timer {
+  min-width: 2.5em;
+  color: var(--orange);
+  font: 500 24px 'DM Mono';
+  text-align: right;
+}
+
+.timer.urgent {
+  animation: timer-pulse .5s ease-in-out infinite alternate;
+}
+
+@keyframes timer-pulse {
+  to { transform: scale(1.12); color: #8d2732; }
+}
+
+.option.selected {
+  background: var(--lime);
+  border-color: var(--orange);
+  box-shadow: inset 4px 0 0 var(--orange);
+}
+
+.answer-submit {
+  margin-top: 18px;
+}
+
+.feedback-mark {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  color: var(--paper);
+  background: var(--orange);
+  font: 500 14px 'DM Mono';
+  letter-spacing: .12em;
+}
+
+.feedback-mark.incorrect {
+  background: var(--ink);
+}
+
+.countdown {
+  margin-bottom: 8px;
+  color: var(--orange);
+  font: 500 clamp(54px, 12vw, 90px) 'DM Mono';
+  line-height: 1;
+}
+
+.waiting-rocket .rocket {
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+.rocket.flying {
+  animation: flight 3.2s cubic-bezier(.18,.75,.2,1) forwards;
+}
+
+@keyframes flight {
+  to {
+    left: var(--flight);
+    bottom: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .timer { font-size: 20px; }
+  .answer-submit { width: 100%; }
+  @keyframes flight {
+    to { left: var(--flight); bottom: 175px; }
+  }
+}

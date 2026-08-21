@@ -1,0 +1,196 @@
+/* 参考画面に合わせた、宇宙ステーション風のトップ画面テーマです。 */
+body:has(.landing) {
+  color: #f2f4f7;
+  background: #050b1c;
+  overflow-x: hidden;
+}
+
+body:has(.landing):before {
+  background:
+    radial-gradient(circle at 50% 47%, rgba(0, 180, 212, .18), transparent 22%),
+    radial-gradient(circle at 50% 20%, rgba(185, 64, 71, .14), transparent 28%),
+    linear-gradient(180deg, #091124 0%, #050b1c 78%);
+}
+
+body:has(.landing) .grain {
+  opacity: .1;
+}
+
+body:has(.landing) .topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  border-bottom: 0;
+}
+
+body:has(.landing) .brand {
+  color: #dce2e9;
+}
+
+body:has(.landing) .brand b {
+  background: #b94047;
+  color: white;
+  border-radius: 50%;
+  transform: none;
+}
+
+body:has(.landing) .status,
+body:has(.landing) footer {
+  color: #72e3ec;
+}
+
+body:has(.landing) #app {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 80px);
+  padding: 96px 0 44px;
+}
+
+body:has(.landing) .landing {
+  display: flex;
+  width: min(680px, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+body:has(.landing) .landing > div:first-child {
+  display: contents;
+}
+
+body:has(.landing) .landing .eyebrow,
+body:has(.landing) .landing .lede,
+body:has(.landing) .landing .error {
+  display: none;
+}
+
+body:has(.landing) .landing h1 {
+  order: -2;
+  max-width: none;
+  margin: 0;
+  color: #efe5dc;
+  font-size: 0;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: .9;
+  text-shadow: 0 0 28px rgba(239, 130, 92, .25);
+}
+
+body:has(.landing) .landing h1 em {
+  display: block;
+  margin-top: 16px;
+  color: #ff8138;
+  font: 600 14px 'DM Mono';
+  letter-spacing: .08em;
+}
+
+body:has(.landing) .hero-mark {
+  position: relative;
+  order: -1;
+  width: min(580px, 100%);
+  border: 0;
+  padding: 0;
+  filter: drop-shadow(0 15px 24px rgba(0, 160, 200, .12));
+}
+
+body:has(.landing) .hero-mark:before,
+body:has(.landing) .hero-mark:after {
+  position: absolute;
+  top: 13%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #eaf3f6;
+  box-shadow: 0 0 10px #fff;
+  content: '';
+}
+
+body:has(.landing) .hero-mark:before { left: 8%; }
+body:has(.landing) .hero-mark:after { right: 10%; top: 26%; background: #55dbe5; }
+
+body:has(.landing) .hero-mark svg {
+  min-height: 330px;
+}
+
+body:has(.landing) .hero-mark svg circle:first-child {
+  stroke: #12495b;
+  stroke-width: 1.5;
+}
+
+body:has(.landing) .hero-mark svg path[fill="#ee633d"] {
+  fill: #e8edf2;
+  stroke: #b9c4d0;
+  stroke-width: 1;
+}
+
+body:has(.landing) .hero-mark svg path[fill="#f3efe5"] {
+  fill: #2bd7df;
+}
+
+body:has(.landing) .hero-mark svg circle[fill="#d7e56c"] {
+  fill: #2bd7df;
+  stroke: #0c3447;
+}
+
+body:has(.landing) .join-form {
+  order: 1;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0;
+}
+
+body:has(.landing) .join-form input {
+  border-color: rgba(52, 218, 229, .55);
+  border-radius: 28px;
+  background: rgba(4, 18, 42, .8);
+  color: white;
+}
+
+body:has(.landing) .join-form .name {
+  border-color: rgba(255, 129, 56, .7);
+}
+
+body:has(.landing) .join-form button {
+  border-radius: 28px;
+  background: #ff7135;
+  color: white;
+  box-shadow: 0 8px 24px rgba(255, 113, 53, .26);
+}
+
+body:has(.landing) .orbit-note {
+  display: none;
+}
+
+body:has(.landing) footer {
+  border-top-color: rgba(52, 218, 229, .2);
+}
+
+@media (max-width: 600px) {
+  body:has(.landing) #app {
+    min-height: calc(100vh - 70px);
+    padding-top: 82px;
+  }
+
+  body:has(.landing) .landing h1 {
+    font-size: clamp(44px, 15vw, 70px);
+  }
+
+  body:has(.landing) .hero-mark svg {
+    min-height: 250px;
+  }
+}
+
+body:has(.landing) .landing h1:before {
+  content: 'ENGIFAR';
+  display: block;
+  font-size: clamp(52px, 12vw, 92px);
+}
+
+body:has(.landing) .landing:after {
+  order: 0;
+  color: #a8c3cd;
+  content: '●  ●  ●  ●  ●  CREW READY';
+  font: 11px 'DM Mono';
+  letter-spacing: .1em;
+}

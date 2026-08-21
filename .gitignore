@@ -1,0 +1,6 @@
+.env
+.env.*
+
+# Deno のキャッシュ・ログ
+.deno/
+*.log
