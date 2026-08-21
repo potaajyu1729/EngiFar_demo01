@@ -1,0 +1,116 @@
+/* 参加者を表す小さなキャラクターです。人数が増えると横に並ぶ数も増えます。 */
+.crew-characters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 28px);
+  min-height: 116px;
+  margin: 24px 0 30px;
+  padding: 12px 8px 0;
+  overflow-x: auto;
+}
+
+.crew-character {
+  position: relative;
+  flex: 0 0 52px;
+  height: 94px;
+  color: var(--character-color);
+  text-align: center;
+}
+
+.character-name {
+  display: block;
+  max-width: 72px;
+  margin: 0 auto 4px;
+  overflow: hidden;
+  color: var(--muted);
+  font: 10px 'DM Mono';
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.character-antenna {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.character-antenna:before {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  content: '';
+  transform: translateX(-50%);
+}
+
+.character-body {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 3px solid currentColor;
+  border-radius: 45% 45% 42% 42%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.character-body:before {
+  position: absolute;
+  inset: 7px 5px;
+  border-radius: 40%;
+  background: #f2f4f7;
+  content: '';
+}
+
+.character-body i {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1d3442;
+  animation: character-blink 4.8s var(--blink-delay) infinite;
+}
+
+.character-shadow {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 34px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--character-color) 40%, transparent);
+  transform: translateX(-50%);
+}
+
+@keyframes character-blink {
+  0%, 42%, 48%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(.12); }
+}
+
+@media (max-width: 600px) {
+  .crew-characters {
+    justify-content: flex-start;
+    gap: 16px;
+    margin-block: 18px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-body i { animation: none; }
+}
